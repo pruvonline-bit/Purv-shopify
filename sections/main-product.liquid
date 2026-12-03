@@ -199,11 +199,10 @@
                     <div class="pruv-pdp-price-primary-row">
                       <span class="pruv-pdp-final-price">{{ target_price | money }}</span>
                       {%- if target_compare > target_price -%}
-                        {%- assign pruv_pdp_savings = target_compare | minus: target_price | times: 100.0 | divided_by: target_compare | round -%}
                         <span class="pruv-pdp-mrp">MRP <s>{{ target_compare | money }}</s></span>
-                        <span class="pruv-pdp-save-badge">SAVE {{ pruv_pdp_savings }}%</span>
                       {%- endif -%}
                     </div>
+                    {% render 'pruv-launch-note', price: target_price, compare_at: target_compare %}
                     <div class="pruv-pdp-tax-line">
                       <span class="pruv-pdp-tax-label">(Incl. of all taxes)</span>
                       {%- if shop.shipping_policy.body != blank -%}
@@ -987,8 +986,7 @@
         {
           "type": "text",
           "id": "badge_text",
-          "label": "Savings badge text",
-          "default": "SAVE 15%"
+          "label": "Savings badge text"
         },
         {
           "type": "text",
@@ -1085,20 +1083,17 @@
           "type": "text",
           "id": "offer_1_title",
           "label": "Title",
-          "info": "Leave blank to hide this card.",
-          "default": "PAYDAY is live"
+          "info": "Leave blank to hide this card."
         },
         {
           "type": "text",
           "id": "offer_1_subtitle",
-          "label": "Subtitle",
-          "default": "Get flat 25% off"
+          "label": "Subtitle"
         },
         {
           "type": "text",
           "id": "offer_1_footer",
-          "label": "Footer text",
-          "default": "Use code: PAYDAY"
+          "label": "Footer text"
         },
         {
           "type": "text",
@@ -1167,13 +1162,13 @@
           "type": "text",
           "id": "offer_3_title",
           "label": "Title",
-          "default": "Free shipping"
+          "default": "Free delivery"
         },
         {
           "type": "text",
           "id": "offer_3_subtitle",
           "label": "Subtitle",
-          "default": "On orders above ₹699"
+          "default": "On all orders"
         },
         {
           "type": "text",

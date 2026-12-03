@@ -23,7 +23,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Current Prüv offers and <em>coupon codes</em>",
+            "heading": "Current Prüv <em>offers</em>",
             "heading_size": "h0",
             "heading_tag": "h1"
           }
@@ -31,7 +31,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>This page lists the current official Prüv discount codes and offers. Codes found on other coupon websites may be expired or not from us. If a code is not on this page, it isn't a Prüv offer.</p>"
+            "text": "<p>This page lists the current official Prüv offers. We may also send returning customers a code directly. Codes found on other coupon websites may be expired or not from us.</p>"
           }
         }
       },
@@ -55,26 +55,17 @@
         "card_1": {
           "type": "column",
           "settings": {
-            "title": "PAYDAY: flat 25% off",
-            "text": "<p>Save a flat 25% on all orders. Enter code <strong>PAYDAY</strong> at checkout.</p>",
+            "title": "Discounted launch price",
+            "text": "<p>Discounted launch price on limited stock: Shampoo ₹549, Hair Mask ₹799 and Serum ₹899. No code needed.</p>",
             "link_label": "Shop now",
-            "link": "/collections/all"
-          }
-        },
-        "card_2": {
-          "type": "column",
-          "settings": {
-            "title": "BEYONDDOUBT: 15% off your first ritual",
-            "text": "<p>New to Prüv? Take a flat 15% off your first ritual with code <strong>BEYONDDOUBT</strong>.</p>",
-            "link_label": "Shop the ritual",
             "link": "/collections/all"
           }
         },
         "card_3": {
           "type": "column",
           "settings": {
-            "title": "Free shipping above ₹999",
-            "text": "<p>Prepaid orders above ₹999 ship free to every serviceable pincode in India.</p>",
+            "title": "Free delivery on all orders",
+            "text": "<p>Every order ships free to all serviceable pincodes in India.</p>",
             "link_label": "Start shopping",
             "link": "/collections/all"
           }
@@ -82,7 +73,6 @@
       },
       "block_order": [
         "card_1",
-        "card_2",
         "card_3"
       ],
       "settings": {
@@ -92,7 +82,7 @@
         "image_ratio": "adapt",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 3,
+        "columns_desktop": 2,
         "column_alignment": "left",
         "background_style": "secondary",
         "color_scheme": "scheme-1",
@@ -130,7 +120,7 @@
           "type": "question",
           "settings": {
             "question": "Do Prüv offers change?",
-            "answer": "<p>Yes, offers change from time to time. This page always shows the codes that are currently live.</p>"
+            "answer": "<p>Yes, offers change from time to time. This page always shows the offers that are currently live.</p>"
           }
         },
         "q_5": {
@@ -170,7 +160,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Use your code on the Prüv 3-step hard-water ritual.</p>"
+            "text": "<p>Get the Prüv 3-step hard-water ritual at its launch price.</p>"
           }
         },
         "button": {

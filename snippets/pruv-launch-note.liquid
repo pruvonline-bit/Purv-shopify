@@ -1,0 +1,11 @@
+{% comment %}
+  Launch price line. Shows only while the product has a compare-at price above its selling price,
+  so it disappears on its own when the launch pricing ends.
+  Accepts: price, compare_at
+{% endcomment %}
+
+{%- if compare_at > price -%}
+  <p class="pruv-launch-note" style="margin: 0.4rem 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.4; color: #9a5e26;">
+    Discounted launch price on limited stock
+  </p>
+{%- endif -%}

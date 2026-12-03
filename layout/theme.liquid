@@ -20,7 +20,7 @@
       # The brand is written "Prüv"; "Pruv" (shop name, domain) is the searchable alternate spelling.
       assign brand_name = 'Prüv'
       assign brand_home_title = 'Prüv (Pruv) — Hard Water Hair Care for Thinning & Breakage | India'
-      assign brand_description = "Prüv (Pruv) is a 3-step hair care system made for India's hard water: Trishield shampoo, Vector-5 density serum and a keratin-ceramide mask. Free shipping on prepaid orders above ₹999."
+      assign brand_description = "Prüv (Pruv) is a 3-step hair care system made for India's hard water: Trishield shampoo, Vector-5 density serum and a keratin-ceramide mask. Free delivery on all orders."
 
       # page_title arrives HTML-escaped; decode it once so the escape on output doesn't double it ("&amp;amp;").
       assign seo_title = page_title | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | strip
@@ -60,7 +60,7 @@
           when 'reviews'
             assign seo_description = "Read real Prüv (Pruv) reviews: verified buyers share before-and-after photos and results with the Prüv 3-step hard water hair care ritual."
           when 'offers'
-            assign seo_description = 'Official Prüv (Pruv) coupon codes and offers: flat 25% off with PAYDAY, 15% off your first ritual with BEYONDDOUBT, and free shipping above ₹999.'
+            assign seo_description = 'Official Prüv (Pruv) offers: discounted launch price on limited stock and free delivery on all orders.'
           when 'where-to-buy'
             assign seo_description = 'Where to buy genuine Prüv (Pruv) hair care: the official store getpruv.com, with delivery across India. Amazon, Flipkart and Nykaa coming soon.'
           when 'press'

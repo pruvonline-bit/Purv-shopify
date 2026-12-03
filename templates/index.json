@@ -11,45 +11,6 @@
   "sections": {
     "hero": {
       "type": "pruv-hero",
-      "blocks": {
-        "logo-vogue": {
-          "type": "logo",
-          "settings": {
-            "name": "Vogue India"
-          }
-        },
-        "logo-elle": {
-          "type": "logo",
-          "settings": {
-            "name": "Elle India"
-          }
-        },
-        "logo-grazia": {
-          "type": "logo",
-          "settings": {
-            "name": "Grazia India"
-          }
-        },
-        "logo-femina": {
-          "type": "logo",
-          "settings": {
-            "name": "Femina"
-          }
-        },
-        "logo-gq": {
-          "type": "logo",
-          "settings": {
-            "name": "GQ India"
-          }
-        }
-      },
-      "block_order": [
-        "logo-vogue",
-        "logo-elle",
-        "logo-grazia",
-        "logo-femina",
-        "logo-gq"
-      ],
       "settings": {
         "image": "shopify://shop_images/PRUV_Hair_Care_Collection_Banner.png",
         "image_mobile": "shopify://shop_images/Pruv_Beyond_Doubt_Haircare_Collection_ee7da73e-6130-4683-87a0-0995ad7b3d7b.png",
@@ -91,13 +52,13 @@
         "button_style_2": "outline",
         "show_promo_badge": false,
         "promo_prefix": "FLAT",
-        "promo_discount": "25%",
+        "promo_discount": "",
         "promo_suffix": "OFF",
-        "promo_tag": "USE CODE | PAYDAY",
+        "promo_tag": "",
         "promo_badge_position": "right",
-        "show_bottom_bar": true,
+        "show_bottom_bar": false,
         "bottom_bar_mode": "press_marquee",
-        "ticker_text": "PAYDAY: SAVE FLAT 25% ON ALL ORDERS. USE PAYDAY",
+        "ticker_text": "",
         "ticker_speed": 22,
         "ticker_bg_color": "#b87333",
         "ticker_text_color": "#ffffff",

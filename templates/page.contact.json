@@ -82,7 +82,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship across India?",
-            "answer": "<p>Yes — every serviceable PIN code in India, through our courier partners. Orders above ₹699 ship free; below that a flat ₹49 applies at checkout.</p>"
+            "answer": "<p>Yes — every serviceable PIN code in India, through our courier partners. Delivery is free on all orders.</p>"
           }
         },
         "q-1-3": {

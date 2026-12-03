@@ -12,7 +12,7 @@
   endif
 
   assign card_heading = block.settings.heading | default: 'UPGRADE & SAVE MORE'
-  assign card_badge = block.settings.badge_text | default: 'SAVE 15%'
+  assign card_badge = block.settings.badge_text
   assign btn_label = block.settings.button_label | default: 'Add Bundle'
 -%}
 
@@ -22,7 +22,9 @@
   <div class="pruv-bundle-card">
     <div class="pruv-bundle-card__header">
       <span class="pruv-bundle-card__label">{{ card_heading }}</span>
-      <span class="pruv-bundle-card__badge">{{ card_badge }}</span>
+      {%- if card_badge != blank -%}
+        <span class="pruv-bundle-card__badge">{{ card_badge }}</span>
+      {%- endif -%}
     </div>
 
     <div class="pruv-bundle-card__content">
