@@ -2,6 +2,7 @@
 {{ 'component-totals.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'pruv-cart.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -23,7 +24,7 @@
   data-id="{{ section.id }}"
 >
   <div class="page-width">
-    <div class="cart__footer isolate section-{{ section.id }}-padding">
+    <div class="cart__footer pruv-summary isolate section-{{ section.id }}-padding">
       {%- if settings.show_cart_note -%}
         <cart-note class="cart__note field">
           <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
@@ -44,64 +45,55 @@
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
-                <div>
-                  {%- if cart.cart_level_discount_applications.size > 0 -%}
-                    <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
-                      {%- for discount in cart.cart_level_discount_applications -%}
-                        <li class="discounts__discount discounts__discount--position">
-                          {{- 'icon-discount.svg' | inline_asset_content -}}
-                          {{ discount.title | escape }}
-                          (-{{ discount.total_allocated_amount | money }})
-                        </li>
-                      {%- endfor -%}
-                    </ul>
+                {%- liquid
+                  # Mirrors the India delivery rate set in Shopify: Rs 59 up to Rs 999, free above
+                  assign free_over = 99900
+                  assign delivery_fee = 5900
+                  if cart.total_price > free_over
+                    assign delivery_fee = 0
+                  endif
+                  assign mrp_total = 0
+                  for item in cart.items
+                    assign unit_mrp = item.variant.compare_at_price
+                    if unit_mrp == blank or unit_mrp < item.original_price
+                      assign unit_mrp = item.original_price
+                    endif
+                    assign line_mrp = unit_mrp | times: item.quantity
+                    assign mrp_total = mrp_total | plus: line_mrp
+                  endfor
+                  assign savings = mrp_total | minus: cart.original_total_price
+                  assign grand_total = cart.total_price | plus: delivery_fee
+                -%}
+                <h2 class="pruv-summary__title">Order summary</h2>
+                <dl class="pruv-summary__rows">
+                  {%- if savings > 0 -%}
+                    <div><dt>Total MRP</dt><dd><s>{{ mrp_total | money }}</s></dd></div>
+                    <div class="is-saving"><dt>Launch price savings</dt><dd>&minus; {{ savings | money }}</dd></div>
                   {%- endif -%}
+                  <div><dt>Subtotal</dt><dd>{{ cart.original_total_price | money }}</dd></div>
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <div class="is-saving"><dt>{{ discount.title | escape }}</dt><dd>&minus; {{ discount.total_allocated_amount | money }}</dd></div>
+                  {%- endfor -%}
+                  <div{% if delivery_fee == 0 %} class="is-saving"{% endif %}>
+                    <dt>Delivery</dt>
+                    <dd>{% if delivery_fee == 0 %}Free{% else %}{{ delivery_fee | money }}{% endif %}</dd>
+                  </div>
+                </dl>
+                <div class="pruv-summary__total">
+                  <span>{{ 'sections.cart.estimated_total' | t }}</span>
+                  <strong>{{ grand_total | money }}</strong>
                 </div>
+                <p class="pruv-summary__note">Inclusive of all taxes. Have a code? Apply it at checkout.</p>
 
-                <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
-                </div>
-
-                <small class="tax-note caption-large rte">
-                  {%- if cart.duties_included and cart.taxes_included -%}
-                    {%- if shop.shipping_policy.body == blank -%}
-                      {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
-                    {%- else -%}
-                      {{
-                        'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
-                        | t: link: shop.shipping_policy.url
-                      }}
-                    {%- endif -%}
-                  {%- elsif cart.duties_included == false and cart.taxes_included -%}
-                    {%- if shop.shipping_policy.body == blank -%}
-                      {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
-                    {%- else -%}
-                      {{
-                        'sections.cart.taxes_included_shipping_at_checkout_with_policy_html'
-                        | t: link: shop.shipping_policy.url
-                      }}
-                    {%- endif -%}
-                  {%- elsif cart.duties_included and cart.taxes_included == false -%}
-                    {%- if shop.shipping_policy.body == blank -%}
-                      {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-                    {%- else -%}
-                      {{
-                        'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                        | t: link: shop.shipping_policy.url
-                      }}
-                    {%- endif -%}
-                  {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
-                    {%- if shop.shipping_policy.body == blank -%}
-                      {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-                    {%- else -%}
-                      {{
-                        'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                        | t: link: shop.shipping_policy.url
-                      }}
-                    {%- endif -%}
-                  {%- endif -%}
-                </small>
+                {%- if cart != empty -%}
+                  <div class="pruv-summary__bar">
+                    <div>
+                      <strong>{{ grand_total | money }}</strong>
+                      <span>{% if delivery_fee == 0 %}Free delivery{% else %}Incl. {{ delivery_fee | money_without_trailing_zeros }} delivery{% endif %}</span>
+                    </div>
+                    <button type="button" data-pruv-checkout>{{ 'sections.cart.checkout' | t }}</button>
+                  </div>
+                {%- endif -%}
               </div>
             {%- else -%}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
@@ -119,6 +111,13 @@
                 </button>
               </div>
 
+              <ul class="pruv-summary__trust" role="list">
+                <li>Secure prepaid checkout</li>
+                <li>Delivery typically takes 5 to 7 business days</li>
+                <li>Report damaged or wrong items within 7 days</li>
+                <li>Dermatologist formulated &middot; Sulphate &amp; paraben free</li>
+              </ul>
+
               {%- if additional_checkout_buttons -%}
                 <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
                   {{ content_for_additional_checkout_buttons }}
@@ -132,6 +131,39 @@
     </div>
   </div>
 </div>
+
+<script>
+  // The sticky mobile bar clicks the real checkout button, so Razorpay Magic Checkout handles it.
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-pruv-checkout]')) document.getElementById('checkout')?.click();
+  });
+  document.addEventListener('click', async (event) => {
+    const add = event.target.closest('[data-pruv-add]');
+    if (!add) return;
+    add.disabled = true;
+    add.textContent = 'Adding';
+    try {
+      const response = await fetch('{{ routes.cart_add_url }}.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: Number(add.dataset.pruvAdd), quantity: 1 }),
+      });
+      if (!response.ok) throw new Error(response.status);
+      window.location.reload();
+    } catch (error) {
+      add.disabled = false;
+      add.textContent = 'Try again';
+    }
+  });
+  (() => {
+    const footer = document.getElementById('main-cart-footer');
+    const button = document.getElementById('checkout');
+    if (!footer || !button || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => {
+      footer.classList.toggle('is-checkout-visible', entry.isIntersecting || entry.boundingClientRect.top < 0);
+    }).observe(button);
+  })();
+</script>
 
 {% schema %}
 {

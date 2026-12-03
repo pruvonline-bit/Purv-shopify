@@ -1,0 +1,16 @@
+{% comment %} Ritual step label for a product. Accepts: product {% endcomment %}
+{%- liquid
+  assign role = product.metafields.custom.system_role.value
+  if role == blank
+    if product.handle contains 'shampoo'
+      assign role = 'Reset'
+    elsif product.handle contains 'vector'
+      assign role = 'Support'
+    elsif product.handle contains 'mask'
+      assign role = 'Repair'
+    endif
+  endif
+-%}
+{%- if role != blank -%}
+  <span class="pruv-cart__role">{{ role | escape }}</span>
+{%- endif -%}
