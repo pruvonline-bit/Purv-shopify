@@ -56,23 +56,74 @@
   text-underline-offset: 0.4rem;
 }
 
-/* Free delivery meter */
+/* Free delivery card */
 .pruv-cart__delivery {
-  padding: 1.6rem 2rem;
+  --ship: #b87333;
+  --ship-deep: #9a5e26;
+  --ship-light: #dca56b;
+  position: relative;
   margin-bottom: 1.6rem;
-  border-radius: 1.6rem;
-  background: rgba(184, 115, 51, 0.1);
+  padding: 1.8rem 1.8rem 1.4rem;
+  border: 1px solid rgba(184, 115, 51, 0.16);
+  border-radius: 2.4rem;
+  background: radial-gradient(120% 140% at 0% 0%, #fbeee0 0%, #ffffff 62%);
+  box-shadow: 0 1px 2px rgba(27, 29, 31, 0.04), 0 10px 30px -12px rgba(74, 52, 30, 0.16);
 }
 
-.pruv-cart__delivery-text { margin: 0 0 1rem; font-size: 1.45rem; line-height: 1.4; }
+.pruv-cart__delivery.is-free {
+  --ship: #2e7552;
+  --ship-deep: #235c40;
+  --ship-light: #5fae85;
+  border-color: rgba(46, 117, 82, 0.2);
+  background: radial-gradient(120% 140% at 0% 0%, #e2f2e8 0%, #ffffff 62%);
+  animation: pc-celebrate 0.9s ease-out 1.2s 1;
+}
+
+.pruv-ship__top { display: flex; align-items: center; gap: 1.2rem; }
+
+.pruv-ship__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(145deg, var(--ship-light), var(--ship-deep));
+  box-shadow: 0 8px 16px -8px var(--ship);
+  color: #fff;
+}
+
+.pruv-ship__icon svg { width: 2.3rem; height: 2.3rem; }
+.pruv-ship__copy { flex: 1; min-width: 0; }
+.pruv-cart__delivery-text { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.35; letter-spacing: 0; color: var(--pc-ink); }
+.pruv-cart__delivery-text strong { font-weight: 800; color: var(--ship-deep); white-space: nowrap; }
+.pruv-ship__sub { margin: 0.2rem 0 0; font-size: 1.2rem; line-height: 1.4; letter-spacing: 0; color: var(--pc-muted); }
+
+.pruv-ship__cta {
+  flex: 0 0 auto;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--pc-ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.pruv-ship__cta:hover { background: var(--ship); }
+.pruv-cart__more { scroll-margin-top: 12rem; }
 
 /* --pc-from is the previous fill level, kept on <cart-items> so the bar moves on from where it was */
-.pruv-cart__track { position: relative; padding: 0.9rem 0; }
+.pruv-cart__track { position: relative; margin-top: 1.2rem; padding: 1.1rem 0; }
 
 .pruv-cart__meter {
-  height: 0.8rem;
+  height: 1rem;
   border-radius: 999px;
-  background: rgba(27, 29, 31, 0.1);
+  background: rgba(27, 29, 31, 0.07);
+  box-shadow: inset 0 1px 2px rgba(27, 29, 31, 0.12);
   overflow: hidden;
 }
 
@@ -83,53 +134,76 @@
   height: 100%;
   overflow: hidden;
   border-radius: inherit;
-  background: var(--pc-copper);
+  background: linear-gradient(90deg, var(--ship-light), var(--ship) 55%, var(--ship-deep));
   animation: pc-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
 }
 
-/* Moving stripes along the filled part */
+/* A soft shine sweeping along the filled part */
 .pruv-cart__fill::after {
   content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -2.4rem;
-  right: 0;
-  background: repeating-linear-gradient(115deg, transparent 0 0.6rem, rgba(255, 255, 255, 0.28) 0.6rem 1.2rem);
-  animation: pc-stripes 0.9s linear infinite;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: pc-shine 2.4s ease-in-out 1.4s infinite;
 }
+
+/* Finish marker at the end of the track */
+.pruv-ship__goal {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ship) 0 30%, #eadfd2 34%);
+  box-shadow: 0 2px 6px rgba(27, 29, 31, 0.18);
+  transform: translateY(-50%);
+}
+
+.pruv-cart__delivery.is-free .pruv-ship__goal { display: none; }
 
 .pruv-cart__truck {
   position: absolute;
+  z-index: 1;
   top: 50%;
-  left: clamp(1.4rem, var(--pc-to), calc(100% - 1.4rem));
+  left: clamp(1.6rem, var(--pc-to), calc(100% - 1.6rem));
   display: grid;
   place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border: 2px solid var(--pc-copper);
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 3px solid #fff;
   border-radius: 50%;
-  background: var(--pc-card);
-  color: var(--pc-copper-dark);
+  background: var(--ship-deep);
+  box-shadow: 0 6px 14px -4px var(--ship);
+  color: #fff;
   transform: translate(-50%, -50%);
   animation:
     pc-drive 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards,
     pc-bob 1.4s ease-in-out 1.35s infinite;
 }
 
-.pruv-cart__truck svg { width: 1.7rem; height: 1.7rem; }
+.pruv-cart__truck svg { width: 1.6rem; height: 1.6rem; }
 
-.pruv-cart__delivery.is-free { background: rgba(46, 117, 82, 0.1); animation: pc-celebrate 0.9s ease-out 1.2s 1; }
-.pruv-cart__delivery.is-free .pruv-cart__fill { background: #2e7552; }
-.pruv-cart__delivery.is-free .pruv-cart__truck { border-color: #2e7552; color: #2e7552; }
+.pruv-ship__scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  color: var(--pc-muted);
+}
+
+.pruv-ship__scale strong { font-weight: 700; color: var(--pc-ink); }
 
 @keyframes pc-fill { from { width: var(--pc-from, 0%); } }
-@keyframes pc-drive { from { left: clamp(1.4rem, var(--pc-from, 0%), calc(100% - 1.4rem)); } }
-@keyframes pc-stripes { to { transform: translateX(1.324rem); } }
-@keyframes pc-bob { 50% { transform: translate(-50%, calc(-50% - 0.25rem)); } }
+@keyframes pc-drive { from { left: clamp(1.6rem, var(--pc-from, 0%), calc(100% - 1.6rem)); } }
+@keyframes pc-shine { 55%, 100% { transform: translateX(100%); } }
+@keyframes pc-bob { 50% { transform: translate(-50%, calc(-50% - 0.2rem)); } }
 
 @keyframes pc-celebrate {
-  0% { box-shadow: 0 0 0 0 rgba(46, 117, 82, 0.45); }
+  0% { box-shadow: 0 0 0 0 rgba(46, 117, 82, 0.4); }
   40% { transform: scale(1.015); }
   100% { box-shadow: 0 0 0 1.2rem rgba(46, 117, 82, 0); }
 }
@@ -519,8 +593,6 @@
 .pruv-cart__steps .is-current { color: var(--pc-ink); }
 .pruv-cart__steps .is-current span { border-color: var(--pc-ink); background: var(--pc-ink); color: #fff; }
 
-.pruv-cart__delivery { border: 1px solid rgba(184, 115, 51, 0.18); background: linear-gradient(135deg, #fbf3ea, #f3e5d6); }
-.pruv-cart__delivery.is-free { border-color: rgba(46, 117, 82, 0.2); background: linear-gradient(135deg, #eff7f1, #e0eee4); }
 
 .pruv-cart .pruv-cart__item {
   position: relative;

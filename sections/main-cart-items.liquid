@@ -68,15 +68,30 @@
               {%- assign progress = 100 -%}
             {%- endif -%}
             <div class="pruv-cart__delivery{% if cart.total_price > free_over %} is-free{% endif %}" style="--pc-to: {{ progress }}%">
-              <p class="pruv-cart__delivery-text">
-                {%- if cart.total_price > free_over -%}
-                  <strong>Your order ships free.</strong>
-                {%- else -%}
-                  Add <strong>{{ remaining | money_without_trailing_zeros }}</strong> more for <strong>free delivery</strong>.
+              <div class="pruv-ship__top">
+                <span class="pruv-ship__icon" aria-hidden="true">
+                  {%- if cart.total_price > free_over -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                  {%- else -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11h15v9h-15zM3 7.5h18V11H3zM12 7.5V20M12 7.5C10.5 3 6 3.5 7.5 6.2c.7 1.2 4.5 1.3 4.5 1.3zm0 0c1.5-4.5 6-4 4.5-1.3-.7 1.2-4.5 1.3-4.5 1.3z"></path></svg>
+                  {%- endif -%}
+                </span>
+                <div class="pruv-ship__copy">
+                  {%- if cart.total_price > free_over -%}
+                    <p class="pruv-cart__delivery-text">Free delivery unlocked</p>
+                    <p class="pruv-ship__sub">Your order ships free</p>
+                  {%- else -%}
+                    <p class="pruv-cart__delivery-text">You&rsquo;re <strong>{{ remaining | money_without_trailing_zeros }}</strong> away from free delivery</p>
+                    <p class="pruv-ship__sub">Skip the {{ 5900 | money_without_trailing_zeros }} delivery fee</p>
+                  {%- endif -%}
+                </div>
+                {%- if cart.total_price <= free_over -%}
+                  <a href="#PruvCartMore" class="pruv-ship__cta">+ Add item</a>
                 {%- endif -%}
-              </p>
+              </div>
               <div class="pruv-cart__track" aria-hidden="true">
                 <div class="pruv-cart__meter"><span class="pruv-cart__fill"></span></div>
+                <span class="pruv-ship__goal"></span>
                 <span class="pruv-cart__truck">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
                     <path d="M3 7h11v9H3z"></path>
@@ -85,6 +100,10 @@
                     <circle cx="17" cy="17" r="1.7"></circle>
                   </svg>
                 </span>
+              </div>
+              <div class="pruv-ship__scale">
+                <span>In cart <strong>{{ cart.total_price | money_without_trailing_zeros }}</strong></span>
+                <span>Free above <strong>{{ free_over | money_without_trailing_zeros }}</strong></span>
               </div>
             </div>
 
@@ -246,7 +265,7 @@
             {%- endcapture -%}
             {%- assign picks = picks | strip -%}
             {%- if picks != blank -%}
-              <div class="pruv-cart__more">
+              <div class="pruv-cart__more" id="PruvCartMore">
                 <h2 class="pruv-cart__subtitle">Complete your ritual</h2>
                 <ul class="pruv-cart__picks" role="list">{{ picks }}</ul>
               </div>
