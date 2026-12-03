@@ -66,23 +66,80 @@
 
 .pruv-cart__delivery-text { margin: 0 0 1rem; font-size: 1.45rem; line-height: 1.4; }
 
+/* --pc-from is the previous fill level, kept on <cart-items> so the bar moves on from where it was */
+.pruv-cart__track { position: relative; padding: 0.9rem 0; }
+
 .pruv-cart__meter {
-  height: 0.7rem;
+  height: 0.8rem;
   border-radius: 999px;
   background: rgba(27, 29, 31, 0.1);
   overflow: hidden;
 }
 
-.pruv-cart__meter span {
+.pruv-cart__fill {
+  position: relative;
   display: block;
+  width: var(--pc-to);
   height: 100%;
+  overflow: hidden;
   border-radius: inherit;
   background: var(--pc-copper);
-  transition: width 0.4s ease;
+  animation: pc-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
 }
 
-.pruv-cart__delivery.is-free { background: rgba(46, 117, 82, 0.1); }
-.pruv-cart__delivery.is-free .pruv-cart__meter span { background: #2e7552; }
+/* Moving stripes along the filled part */
+.pruv-cart__fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2.4rem;
+  right: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 0.6rem, rgba(255, 255, 255, 0.28) 0.6rem 1.2rem);
+  animation: pc-stripes 0.9s linear infinite;
+}
+
+.pruv-cart__truck {
+  position: absolute;
+  top: 50%;
+  left: clamp(1.4rem, var(--pc-to), calc(100% - 1.4rem));
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 2px solid var(--pc-copper);
+  border-radius: 50%;
+  background: var(--pc-card);
+  color: var(--pc-copper-dark);
+  transform: translate(-50%, -50%);
+  animation:
+    pc-drive 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards,
+    pc-bob 1.4s ease-in-out 1.35s infinite;
+}
+
+.pruv-cart__truck svg { width: 1.7rem; height: 1.7rem; }
+
+.pruv-cart__delivery.is-free { background: rgba(46, 117, 82, 0.1); animation: pc-celebrate 0.9s ease-out 1.2s 1; }
+.pruv-cart__delivery.is-free .pruv-cart__fill { background: #2e7552; }
+.pruv-cart__delivery.is-free .pruv-cart__truck { border-color: #2e7552; color: #2e7552; }
+
+@keyframes pc-fill { from { width: var(--pc-from, 0%); } }
+@keyframes pc-drive { from { left: clamp(1.4rem, var(--pc-from, 0%), calc(100% - 1.4rem)); } }
+@keyframes pc-stripes { to { transform: translateX(1.324rem); } }
+@keyframes pc-bob { 50% { transform: translate(-50%, calc(-50% - 0.25rem)); } }
+
+@keyframes pc-celebrate {
+  0% { box-shadow: 0 0 0 0 rgba(46, 117, 82, 0.45); }
+  40% { transform: scale(1.015); }
+  100% { box-shadow: 0 0 0 1.2rem rgba(46, 117, 82, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pruv-cart__fill,
+  .pruv-cart__fill::after,
+  .pruv-cart__truck,
+  .pruv-cart__delivery.is-free { animation: none; }
+}
 
 /* Line items */
 .pruv-cart .cart__items { padding: 0; border: 0; }

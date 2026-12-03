@@ -137,6 +137,12 @@
   document.addEventListener('click', (event) => {
     if (event.target.closest('[data-pruv-checkout]')) document.getElementById('checkout')?.click();
   });
+  // Remember where the delivery bar ended, so the next quantity change animates from there.
+  document.addEventListener('animationend', (event) => {
+    if (event.animationName !== 'pc-fill') return;
+    const level = event.target.closest('.pruv-cart__delivery')?.style.getPropertyValue('--pc-to');
+    if (level) event.target.closest('cart-items')?.style.setProperty('--pc-from', level);
+  });
   document.addEventListener('click', async (event) => {
     const add = event.target.closest('[data-pruv-add]');
     if (!add) return;

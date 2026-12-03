@@ -58,7 +58,10 @@
               <a href="{{ routes.all_products_collection_url }}" class="pruv-cart__link">{{ 'general.continue_shopping' | t }}</a>
             </div>
 
-            <div class="pruv-cart__delivery{% if cart.total_price > free_over %} is-free{% endif %}">
+            {%- if cart.total_price > free_over -%}
+              {%- assign progress = 100 -%}
+            {%- endif -%}
+            <div class="pruv-cart__delivery{% if cart.total_price > free_over %} is-free{% endif %}" style="--pc-to: {{ progress }}%">
               <p class="pruv-cart__delivery-text">
                 {%- if cart.total_price > free_over -%}
                   <strong>Your order ships free.</strong>
@@ -66,8 +69,16 @@
                   Add <strong>{{ remaining | money_without_trailing_zeros }}</strong> more for <strong>free delivery</strong>.
                 {%- endif -%}
               </p>
-              <div class="pruv-cart__meter" aria-hidden="true">
-                <span style="width: {% if cart.total_price > free_over %}100{% else %}{{ progress }}{% endif %}%"></span>
+              <div class="pruv-cart__track" aria-hidden="true">
+                <div class="pruv-cart__meter"><span class="pruv-cart__fill"></span></div>
+                <span class="pruv-cart__truck">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M3 7h11v9H3z"></path>
+                    <path d="M14 10h4l3 3v3h-7z"></path>
+                    <circle cx="7" cy="17" r="1.7"></circle>
+                    <circle cx="17" cy="17" r="1.7"></circle>
+                  </svg>
+                </span>
               </div>
             </div>
 
