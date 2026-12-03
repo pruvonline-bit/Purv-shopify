@@ -47,6 +47,12 @@
               assign progress = cart.total_price | times: 100 | divided_by: free_over | at_most: 100
               assign remaining = 100000 | minus: cart.total_price
             -%}
+            <ol class="pruv-cart__steps" aria-label="Checkout progress">
+              <li class="is-current" aria-current="step"><span>1</span>Cart</li>
+              <li><span>2</span>Address</li>
+              <li><span>3</span>Payment</li>
+            </ol>
+
             <div class="pruv-cart__header">
               <div>
                 <p class="pruv-cart__eyebrow">Your ritual</p>
@@ -136,6 +142,10 @@
 
                   <div class="pruv-cart__total">
                     {%- render 'loading-spinner' -%}
+                    {%- if item.variant.compare_at_price > item.final_price -%}
+                      {%- assign line_mrp = item.variant.compare_at_price | times: item.quantity -%}
+                      <s>{{ line_mrp | money_without_trailing_zeros }}</s>
+                    {%- endif -%}
                     <span>{{ item.final_line_price | money_without_trailing_zeros }}</span>
                   </div>
 
@@ -206,7 +216,11 @@
                         href="{{ item.url_to_remove }}"
                         class="pruv-cart__remove"
                         aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
-                      >Remove</a>
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"></path>
+                        </svg>
+                      </a>
                     </cart-remove-button>
                     <div class="cart-item__error pruv-cart__error" id="Line-item-error-{{ line }}" role="alert">
                       <small class="cart-item__error-text"></small>

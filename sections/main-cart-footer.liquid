@@ -64,7 +64,18 @@
                   assign savings = mrp_total | minus: cart.original_total_price
                   assign grand_total = cart.total_price | plus: delivery_fee
                 -%}
-                <h2 class="pruv-summary__title">Order summary</h2>
+                <div class="pruv-summary__coupon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 7.5h18v3a1.8 1.8 0 0 0 0 3.6v2.4H3v-2.4a1.8 1.8 0 0 0 0-3.6z"></path>
+                    <path d="M14.5 8v8" stroke-dasharray="2 2"></path>
+                  </svg>
+                  <div>
+                    <strong>Have a coupon code?</strong>
+                    <span>Apply it on the next step</span>
+                  </div>
+                </div>
+
+                <h2 class="pruv-summary__title">Price details</h2>
                 <dl class="pruv-summary__rows">
                   {%- if savings > 0 -%}
                     <div><dt>Total MRP</dt><dd><s>{{ mrp_total | money }}</s></dd></div>
@@ -83,7 +94,13 @@
                   <span>{{ 'sections.cart.estimated_total' | t }}</span>
                   <strong>{{ grand_total | money }}</strong>
                 </div>
-                <p class="pruv-summary__note">Inclusive of all taxes. Have a code? Apply it at checkout.</p>
+                <p class="pruv-summary__note">Inclusive of all taxes</p>
+                {%- if savings > 0 -%}
+                  <p class="pruv-summary__savings">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"></path></svg>
+                    You save <strong>{{ savings | money_without_trailing_zeros }}</strong> on this order
+                  </p>
+                {%- endif -%}
 
                 {%- if cart != empty -%}
                   <div class="pruv-summary__bar">
@@ -112,10 +129,14 @@
               </div>
 
               <ul class="pruv-summary__trust" role="list">
-                <li>Secure prepaid checkout</li>
-                <li>Delivery typically takes 5 to 7 business days</li>
-                <li>Report damaged or wrong items within 7 days</li>
-                <li>Dermatologist formulated &middot; Sulphate &amp; paraben free</li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5h12V20H6zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>
+                  <span>Secure prepaid checkout</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path><circle cx="7" cy="17" r="1.7"></circle><circle cx="17" cy="17" r="1.7"></circle></svg>
+                  <span>Delivery typically takes 5 to 7 business days</span>
+                </li>
               </ul>
 
               {%- if additional_checkout_buttons -%}
@@ -137,6 +158,8 @@
   document.addEventListener('click', (event) => {
     if (event.target.closest('[data-pruv-checkout]')) document.getElementById('checkout')?.click();
   });
+  // Entrance animation plays on first load only, not each time the cart re-renders.
+  setTimeout(() => document.querySelector('cart-items.pruv-cart')?.classList.add('is-settled'), 1400);
   // Remember where the delivery bar ended, so the next quantity change animates from there.
   document.addEventListener('animationend', (event) => {
     if (event.animationName !== 'pc-fill') return;

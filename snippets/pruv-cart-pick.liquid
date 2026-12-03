@@ -1,5 +1,5 @@
 {% comment %}
-  Suggested product on the cart page. The Add button must stay type="button": Razorpay Magic
+  Suggested product card on the cart page. The Add button must stay type="button": Razorpay Magic
   Checkout treats a submit button inside the cart form as checkout. Handled in main-cart-footer.
   Accepts: product
 {% endcomment %}
@@ -7,7 +7,7 @@
 <li class="pruv-cart__pick">
   <a href="{{ product.url }}" class="pruv-cart__pick-media" tabindex="-1" aria-hidden="true">
     {%- if product.featured_image -%}
-      <img src="{{ product.featured_image | image_url: width: 240 }}" alt="" loading="lazy" width="120" height="{{ 120 | divided_by: product.featured_image.aspect_ratio | ceil }}">
+      <img src="{{ product.featured_image | image_url: width: 360 }}" alt="" loading="lazy" width="180" height="{{ 180 | divided_by: product.featured_image.aspect_ratio | ceil }}">
     {%- endif -%}
   </a>
   <div class="pruv-cart__pick-info">
@@ -16,9 +16,9 @@
     <p class="pruv-cart__unit">
       <span class="pruv-cart__price">{{ product.price | money_without_trailing_zeros }}</span>
       {%- if product.compare_at_price > product.price -%}
-        <s class="pruv-cart__mrp">MRP {{ product.compare_at_price | money_without_trailing_zeros }}</s>
+        <s class="pruv-cart__mrp">{{ product.compare_at_price | money_without_trailing_zeros }}</s>
       {%- endif -%}
     </p>
   </div>
-  <button type="button" class="pruv-cart__add" data-pruv-add="{{ product.selected_or_first_available_variant.id }}" aria-label="Add {{ product.title | escape }} to cart">Add</button>
+  <button type="button" class="pruv-cart__add" data-pruv-add="{{ product.selected_or_first_available_variant.id }}" aria-label="Add {{ product.title | escape }} to cart">+ Add</button>
 </li>
