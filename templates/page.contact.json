@@ -82,7 +82,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship across India?",
-            "answer": "<p>Yes — every serviceable PIN code in India, through our courier partners. Delivery is free on all orders.</p>"
+            "answer": "<p>Yes — every serviceable PIN code in India, through our courier partners. Delivery is free on orders above ₹999; below that a fee of ₹50 + GST (₹59) applies.</p>"
           }
         },
         "q-1-3": {

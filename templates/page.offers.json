@@ -64,8 +64,8 @@
         "card_3": {
           "type": "column",
           "settings": {
-            "title": "Free delivery on all orders",
-            "text": "<p>Every order ships free to all serviceable pincodes in India.</p>",
+            "title": "Free delivery above ₹999",
+            "text": "<p>Orders above ₹999 ship free to all serviceable pincodes in India. Orders below that pay a delivery fee of ₹50 + GST (₹59).</p>",
             "link_label": "Start shopping",
             "link": "/collections/all"
           }

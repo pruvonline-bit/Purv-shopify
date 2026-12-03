@@ -68,7 +68,7 @@
           "type": "column",
           "settings": {
             "title": "getpruv.com: available now",
-            "text": "<p>Buy direct from Prüv. Free delivery on all orders.</p>",
+            "text": "<p>Buy direct from Prüv. Free delivery on orders above ₹999.</p>",
             "link_label": "Shop now",
             "link": "/collections/all"
           }
